@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>小狗钱钱 · 我的财富罐</title>
+<link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+<header>
+  <div class="hrow"><h1>我的财富罐</h1></div>
+  <div id="totalBig">¥0.00</div>
+  <div class="sub">总财产 = 鹅 + 梦想 + 零花</div>
+  <div id="splitBar"><i id="sbGoose"></i><i id="sbDream"></i><i id="sbPocket"></i></div>
+  <div class="legend"><span class="lg goose">鹅 50%</span><span class="lg dream">梦想 40%</span><span class="lg pocket">零花 10%</span></div>
+</header>
+
+<main>
+  <!-- 总览 -->
+  <section id="view-dash" class="view">
+    <div class="cards3">
+      <div class="bal goose"><b>鹅账户</b><em id="balGoose">¥0</em><small>金鹅下金蛋 · 只存不花</small></div>
+      <div class="bal dream"><b>梦想基金</b><em id="balDream">¥0</em><small>等待分配到具体梦想</small></div>
+      <div class="bal pocket"><b>零花钱</b><em id="balPocket">¥0</em><small>日常开销 · 量入为出</small></div>
+    </div>
+
+    <p class="tip">点上面任意一个余额卡片，可以直接把金额改成实际数字（记账有出入时用）。</p>
+    <h2>待办存钱<span id="todoCount" class="count"></span></h2>
+    <div id="todoList"></div>
+
+    <h2>最近记录</h2>
+    <div id="histList" class="hist"></div>
+
+    <div class="foot">
+      <a href="javascript:void(0)" id="btnExport">导出数据</a> ·
+      <label for="importFile" style="display:inline">导入数据</label><input type="file" id="importFile" accept=".json" hidden>
+      · <a href="javascript:void(0)" id="btnReset">清空重来</a>
+      <p class="tip">72小时法则：决定做的事，72小时内就要开始，否则就再也不会做了。待办超过72小时会变红提醒你！</p>
+    </div>
+  </section>
+
+  <!-- 记一笔 -->
+  <section id="view-add" class="view" hidden>
+    <div class="card form">
+      <h2>记一笔赚到的钱</h2>
+      <p class="hint">输入金额后自动按《小狗钱钱》分配：<br>50% 养鹅 · 40% 梦想 · 10% 零花</p>
+      <label>金额（元）</label>
+      <input type="number" id="inAmount" inputmode="decimal" placeholder="例如 100" min="0" step="0.01">
+      <label>备注（可选）</label>
+      <input type="text" id="inNote" placeholder="例如：压岁钱 / 卖废品 / 帮忙跑腿">
+      <label>40% 梦想份额给谁？（可先放基金池）</label>
+      <select id="inDream"><option value="">先放梦想基金池，之后再分配</option></select>
+      <button id="btnIncome" class="primary">生成 3 个存钱待办</button>
+      <p class="hint2">生成后去「总览」逐个点「存入」，钱就会加进对应账户，待办自动清除。</p>
+    </div>
+  </section>
+
+  <!-- 梦想 -->
+  <section id="view-dreams" class="view" hidden>
+    <div class="card form slim">
+      <button id="btnNewDream" class="ghost">＋ 新梦想</button>
+      <div id="newDreamBox" hidden>
+        <div class="row">
+          <input type="text" id="ndName" placeholder="梦想名字，例如：买一辆自行车">
+        </div>
+        <button id="btnAddDream" class="primary">添加</button>
+      </div>
+    </div>
+    <div id="dreamList"></div>
+    <p class="tip">点「更多」展开工具；「找图」打开必应搜索，看中哪张就复制图片地址贴进来。相册左右滑动浏览。</p>
+  </section>
+</main>
+
+<!-- 梦想选择弹窗 -->
+<div id="mask" hidden><div class="sheet">
+  <h3>这 40% 给哪个梦想？</h3>
+  <div id="pickList"></div>
+  <button id="pickCancel">取消</button>
+</div></div>
+
+<div id="toast" hidden></div>
+
+<nav>
+  <button data-tab="dash" class="on"><span>总览</span></button>
+  <button data-tab="add"><span>记一笔</span></button>
+  <button data-tab="dreams"><span>梦想</span></button>
+</nav>
+<script src="pics.js?v=8"></script>
+<script src="app.js?v=8"></script>
+</body>
+</html>
